@@ -38,7 +38,9 @@ python scripts/preflight.py --name "<Project Name>" [--owner <gh-owner>] [--key 
 
 It checks `gh` auth and that the repo name is free, and suggests a Jira key. Then use the connectors to check:
 - **Jira:** list the projects visible to the user (Atlassian connector) and make sure the key and name are free. If a project with the same name exists, propose reusing it.
-- **Notion:** search for a page with the same title. If one exists, propose reusing it.
+- **Notion:** search for the title and treat only an **exact title match** as existing (search also returns related pages). If one exists, propose reusing it.
+
+If GitHub, Jira and Notion all exist already, the run becomes a **link check**: verify the cross-links from step 7, add only what's missing, and create nothing.
 - **Browser:** if a Jira project must be created, check whether a browser tool is available.
 
 ## 3. Confirm the plan
