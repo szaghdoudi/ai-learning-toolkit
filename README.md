@@ -36,7 +36,7 @@ Record the verdict (*Exists / Adapt / Build new*) and credit any source.
 
 ## Project links
 
-- Jira: _to be added_
+- Jira: [ALT board](https://sofienezaghdoudi.atlassian.net/jira/software/projects/ALT/boards/6)
 - Notion: [AI Learning Toolkit](https://www.notion.so/43287114da8b81698855f655144492a2) (private workspace page)
 
 ## License
