@@ -10,11 +10,12 @@
   "plugins": [
     {
       "name": "toolkit-skills",
-      "description": "Skills from the AI Learning Toolkit (create-asset, ...)",
+      "description": "Skills from the AI Learning Toolkit (create-asset, bootstrap-project)",
       "source": "./",
       "strict": false,
       "skills": [
-        "./skills/create-asset"
+        "./skills/create-asset",
+        "./skills/bootstrap-project"
       ]
     }
   ]
