@@ -20,6 +20,21 @@ These are steps 1–2 of `skills/bootstrap-project/SKILL.md`, run read-only on "
 - Treat only an **exact Notion title match** as existing (search also returns related pages).
 - When all three tools already exist, the run is a **link check** that creates nothing.
 
-## Run 2: throwaway project (create path)
+## Run 2: throwaway project (create path), 2026-12-10
 
-Pending confirmation (Checkpoint 4).
+Confirmed at Checkpoint 4, then every step of `SKILL.md` was run for "Bootstrap Test Sandbox":
+
+| Step | Result |
+|---|---|
+| Preflight | slug `bootstrap-test-sandbox` free, key `BTS` free; no exact Notion match (search returned only unrelated pages) |
+| GitHub | `scaffold_repo.py` → 5 files; `gh repo create --private --source . --push` → [szaghdoudi/bootstrap-test-sandbox](https://github.com/szaghdoudi/bootstrap-test-sandbox) (PRIVATE) |
+| Jira project | browser wizard exactly as in `references/jira.md`: Kanban → Team-managed → key BTS → skip invite → Done (no apps connected). Verified through the connector (Epic, Story, Bug, Task, Subtask). Board id 7 read from the URL after Done. |
+| Jira issues | epics BTS-1 (Phase 0: Setup) and BTS-2 (Phase 1: Build); tasks BTS-3 (parent BTS-1) and BTS-4 (parent BTS-2) |
+| Notion | page "Bootstrap Test Sandbox" + inline Roadmap database (prefix `BTS-TASK`) + 2 rows with Jira URLs |
+| Cross-links | README → Jira board and Notion; Notion page → GitHub and Jira; BTS-3 → GitHub and Notion; BTS-3 marked Done |
+
+**Result:** the create path works end to end. ✅ The one manual dependency is that the browser must already be signed in to Atlassian (it was, from the earlier setup).
+
+**Fix applied:** in the space-template picker, the Kanban card isn't exposed as text to accessibility lookups, so it had to be clicked from a screenshot. This is now noted in `references/jira.md`.
+
+**Cleanup:** the sandbox (GitHub repo, Jira project BTS, Notion page) can be deleted by the owner whenever they like. Deleting it is a separate, confirmed action.
