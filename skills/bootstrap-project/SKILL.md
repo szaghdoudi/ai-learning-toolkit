@@ -75,6 +75,7 @@ If the repo already exists, clone it instead and add only the missing files. Det
 ## 7. Cross-link and report
 
 - README "Project links": the Jira board URL and the Notion page URL. Commit and push.
+- **Post-merge settings:** write `.claude/post-merge.md` in the repo (template: `references/post-merge-settings.md`) with the Jira site and key, the Notion project page and the Roadmap data source (`collection://...`). Commit it with the README. The [`post-merge`](../post-merge/) skill reads it later to update Jira and Notion after each merge. If the file already exists, fill in only the missing keys.
 - Notion page "Links": the GitHub and Jira URLs.
 - Jira: the GitHub and Notion URLs in the setup task's description.
 - Report a short table of what was created or reused, with links, plus anything skipped and why.

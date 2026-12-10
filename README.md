@@ -33,6 +33,7 @@ Record the verdict (*Exists / Adapt / Build new*) and credit any source.
 - **Phase 1**: skill #1, `create-asset` (create skills and other assets, research-first)
 - **Phase 2**: skill #2, `bootstrap-project` (set up a project in GitHub, Jira and Notion)
 - **Phase 3**: dogfooding, using `bootstrap-project` on this repo
+- **Phase 4**: skill #3, `post-merge` (update Jira and Notion after a merge)
 
 ## Install
 

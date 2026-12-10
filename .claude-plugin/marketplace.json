@@ -15,7 +15,8 @@
       "strict": false,
       "skills": [
         "./skills/create-asset",
-        "./skills/bootstrap-project"
+        "./skills/bootstrap-project",
+        "./skills/post-merge"
       ]
     }
   ]
