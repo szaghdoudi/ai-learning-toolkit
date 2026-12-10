@@ -1,0 +1,21 @@
+{
+  "name": "ai-learning-toolkit",
+  "owner": {
+    "name": "szaghdoudi"
+  },
+  "metadata": {
+    "description": "Reusable AI-agent assets for Claude Code, Codex and Copilot",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "toolkit-skills",
+      "description": "Skills from the AI Learning Toolkit (create-asset, ...)",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/create-asset"
+      ]
+    }
+  ]
+}

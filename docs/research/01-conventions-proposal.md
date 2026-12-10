@@ -1,6 +1,6 @@
 # Phase 0: Conventions proposal
 
-_Status: **awaiting approval** (Checkpoint 1). Jira: [ALT-7](https://sofienezaghdoudi.atlassian.net/browse/ALT-7). Based on [00-landscape.md](00-landscape.md)._
+_Status: **approved 2026-12-10** (Checkpoint 1). Marketplace files added now. Jira: [ALT-7](https://sofienezaghdoudi.atlassian.net/browse/ALT-7). Based on [00-landscape.md](00-landscape.md)._
 
 ## Principles
 

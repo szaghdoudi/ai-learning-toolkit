@@ -20,12 +20,12 @@ Record the verdict (*Exists / Adapt / Build new*) and credit any source.
 | `skills/` | Agent Skills (`SKILL.md` folders) |
 | `plugins/` | Plugins / bundles |
 | `hooks/` | Lifecycle hooks |
-| `commands/` | Slash commands and prompt files |
 | `agents/` | Subagents, custom agents and chat modes |
 | `instructions/` | `CLAUDE.md`, `AGENTS.md`, `copilot-instructions.md` |
 | `mcp/` | MCP server configurations |
 | `templates/` | Templates for new assets |
 | `docs/` | Research notes and design docs |
+| `catalog.md` | Index of all assets |
 
 ## Roadmap
 
@@ -33,6 +33,14 @@ Record the verdict (*Exists / Adapt / Build new*) and credit any source.
 - **Phase 1**: skill #1, `create-asset` (create skills and other assets, research-first)
 - **Phase 2**: skill #2, `bootstrap-project` (set up a project in GitHub, Jira and Notion)
 - **Phase 3**: dogfooding, using `bootstrap-project` on this repo
+
+## Install
+
+```
+/plugin marketplace add szaghdoudi/ai-learning-toolkit
+```
+
+See each asset's README for Codex and Copilot steps.
 
 ## Project links
 
