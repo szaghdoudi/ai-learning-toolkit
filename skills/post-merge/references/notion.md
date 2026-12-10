@@ -12,7 +12,7 @@
 | Task row | status-type `Status` | `Done`, or the status in the group named "complete" |
 | Task row | date-type `Done`, `Completed` or `Merged` (if one exists) | the merge date |
 | Task row | URL-type `PR` (if one exists) | the PR URL |
-| Project row | `Status` | `Done` only when every roadmap row is Done; `In progress` if it was `Not started` |
+| Project row | `Status` | `In progress` if it was `Not started`. `Done` only when every roadmap row is Done **and** `ongoing` isn't `yes` |
 | Project row | `End date` (if it exists) | the merge date, only when the Status becomes Done |
 
 Use the option names the schema actually has. Fetch the data source first, and never add options or columns.

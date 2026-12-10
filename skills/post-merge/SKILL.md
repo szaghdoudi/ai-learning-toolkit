@@ -47,7 +47,9 @@ If any subtasks are still open, don't move the issue: report them.
 Find the pages directly. Don't search broadly unless settings give no IDs.
 - **Task row:** query the `notion_roadmap` data source for the row whose Jira URL property ends with `/browse/<KEY>`. bootstrap-project creates one row per task with this URL. If none matches, look for a title that contains the key; if that fails too, report "no row" and don't create one.
 - **Project row:** fetch `notion_project`, usually a row in the user's Projects database. Read its Status, and any progress or end-date properties.
-- **Project status rule:** if every roadmap row will be Done after this update, propose Status → Done and End date → the merge date. Otherwise, if the project is "Not started", propose "In progress". In every other case, leave it unchanged.
+- **Project status rule:** if the project is "Not started", propose "In progress".
+  If settings have `ongoing: yes` (a long-running project, such as a toolkit that keeps growing), **never propose Done**; report the count of done rows instead.
+  Otherwise, if every roadmap row will be Done after this update, propose Status → Done and End date → the merge date as a separate item that needs its own OK. In every other case, leave it unchanged.
 
 Change only properties that already exist. Never change a schema. Details are in `references/notion.md`.
 

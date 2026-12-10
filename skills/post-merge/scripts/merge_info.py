@@ -41,8 +41,8 @@ def parse_settings(root):
         if not m:
             continue
         val = re.split(r"\s+#", m.group(2), maxsplit=1)[0].strip()
-        if val.lower() in ("on", "off"):
-            val = val.lower() == "on"
+        if val.lower() in ("on", "off", "yes", "no", "true", "false"):
+            val = val.lower() in ("on", "yes", "true")
         out[m.group(1).lower()] = val
     return out
 

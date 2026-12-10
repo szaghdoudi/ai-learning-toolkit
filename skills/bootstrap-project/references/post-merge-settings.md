@@ -11,5 +11,6 @@ jira_project: <KEY>
 notion: on
 notion_project: <Notion project page URL>
 notion_roadmap: collection://<Roadmap data source id>
+ongoing: no        # yes for a long-running project that should never be closed automatically
 notes:
 ```
