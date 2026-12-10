@@ -37,4 +37,8 @@ Confirmed at Checkpoint 4, then every step of `SKILL.md` was run for "Bootstrap 
 
 **Fix applied:** in the space-template picker, the Kanban card isn't exposed as text to accessibility lookups, so it had to be clicked from a screenshot. This is now noted in `references/jira.md`.
 
-**Cleanup:** the sandbox (GitHub repo, Jira project BTS, Notion page) can be deleted by the owner whenever they like. Deleting it is a separate, confirmed action.
+**Cleanup (2026-12-10, confirmed by the owner):**
+- GitHub repo **archived**, not deleted: deleting needs the `delete_repo` scope, which the `gh` token doesn't have.
+- Jira project BTS **moved to trash** from Space settings → More options → Move to trash. A Jira admin can restore it.
+- Notion page **moved to trash** (restorable).
+- Local scaffold folder removed.
