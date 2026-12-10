@@ -42,3 +42,9 @@ Confirmed at Checkpoint 4, then every step of `SKILL.md` was run for "Bootstrap 
 - Jira project BTS **moved to trash** from Space settings → More options → Move to trash. A Jira admin can restore it.
 - Notion page **moved to trash** (restorable).
 - Local scaffold folder removed.
+
+## Follow-up: the Notion page didn't show under "My projects" (2026-12-10)
+
+The skill created the project as a **top-level private page**, but the owner's workspace has a **Projects database** (Notion's Projects template), and "My projects" lists only its rows.
+- **Fixed for this project:** the page was moved into the Projects database (content and Roadmap intact) with Status = In progress, Start date = 2026-12-10, Assignee = owner, Priority = Medium.
+- **Fixed in the skill:** preflight now looks for an existing Projects database, and the page is created as a row in it, with its fields mapped (`references/notion.md`).

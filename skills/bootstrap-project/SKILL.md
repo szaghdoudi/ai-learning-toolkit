@@ -28,7 +28,7 @@ Ask in one message for anything you can't infer. Offer the defaults:
 | GitHub owner and visibility | the `gh` user, **private** unless the user says public |
 | License | MIT (`none` allowed) |
 | Jira site, project key and template | the only accessible site; key = initials (2–10 uppercase letters); team-managed Kanban |
-| Notion location | top-level private page, or a parent page the user names |
+| Notion location | the user's existing **Projects database**, if there is one (found in step 2). Otherwise a parent page they name, else a top-level private page. |
 
 ## 2. Preflight (read-only)
 
@@ -38,6 +38,7 @@ python scripts/preflight.py --name "<Project Name>" [--owner <gh-owner>] [--key 
 
 It checks `gh` auth and that the repo name is free, and suggests a Jira key. Then use the connectors to check:
 - **Jira:** list the projects visible to the user (Atlassian connector) and make sure the key and name are free. If a project with the same name exists, propose reusing it.
+- **Notion projects database:** search for a database whose title contains "Projects" and fetch its data source. If one exists, plan to create the project **as a row in it** (that's where the user's "My projects" views look), and map its fields (`references/notion.md`).
 - **Notion:** search for the title and treat only an **exact title match** as existing (search also returns related pages). If one exists, propose reusing it.
 
 If GitHub, Jira and Notion all exist already, the run becomes a **link check**: verify the cross-links from step 7, add only what's missing, and create nothing.
@@ -68,7 +69,7 @@ If the repo already exists, clone it instead and add only the missing files. Det
 
 ## 6. Notion
 
-1. Create the project page (title, icon) with Overview, Links, Goals and Roadmap sections.
+1. Create the project page (title, icon) with Overview, Links, Goals and Roadmap sections. If a Projects database was found, create the page **in that database's data source** and fill its fields (status, start date, owner/assignee). Otherwise create it under the parent the user named, or as a top-level private page.
 2. Create an **inline database** "Roadmap" under it (schema in `references/notion.md`) and one row per Jira task, with its `Phase` and `Jira` URL.
 
 ## 7. Cross-link and report

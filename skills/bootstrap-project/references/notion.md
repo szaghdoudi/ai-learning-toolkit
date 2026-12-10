@@ -1,7 +1,10 @@
 # Notion details
 
 1. **Page:** create it with title = project name, an icon, and sections Overview / Links / Goals / Roadmap.
-   With no parent named, create a private top-level page. Otherwise use the parent page the user names.
+   - **Prefer the user's existing Projects database.** Many workspaces use Notion's Projects template, and views like "My projects" list only its rows. Find it with a search for "Projects" (type database), fetch its `collection://` data source, and create the page with that data source as parent.
+   - Map the fields by type, not by exact name. In the standard template these are: title (`Project name`), `Status` = In progress, `Start date` = today, `Assignee` = the connected user (from the connector's "get self"), and `Priority` if the user gave one. Leave the other fields empty.
+   - If there is no Projects database, use the parent page the user names, or else a private top-level page. Tell the user it won't appear in any project views.
+   - To fix an existing standalone page, move it into the data source (move pages with `missing_properties: omit`), then set the fields. Its content and inline databases move with it. It inherits the database's sharing, so mention that to the user first.
 2. **Roadmap database:** inline under the page (`is_inline: true`), with this schema:
 
 ```sql
