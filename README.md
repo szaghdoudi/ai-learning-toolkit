@@ -37,7 +37,7 @@ Record the verdict (*Exists / Adapt / Build new*) and credit any source.
 ## Project links
 
 - Jira: _to be added_
-- Notion: _to be added_
+- Notion: [AI Learning Toolkit](https://www.notion.so/43287114da8b81698855f655144492a2) (private workspace page)
 
 ## License
 
