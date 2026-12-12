@@ -10,13 +10,14 @@
   "plugins": [
     {
       "name": "toolkit-skills",
-      "description": "Skills from the AI Learning Toolkit (create-asset, bootstrap-project)",
+      "description": "Skills from the AI Learning Toolkit (create-asset, bootstrap-project, post-merge, check-wip)",
       "source": "./",
       "strict": false,
       "skills": [
         "./skills/create-asset",
         "./skills/bootstrap-project",
-        "./skills/post-merge"
+        "./skills/post-merge",
+        "./skills/check-wip"
       ]
     }
   ]
