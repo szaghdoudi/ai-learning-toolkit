@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Claude Code PreToolUse hook: refuses commits and pushes to the default branch.
+// Claude Code PreToolUse hook: refuses commits and pushes to the default branch, and merging PRs.
 // Reads the tool call as JSON on stdin. Prints a "deny" decision, or nothing to let the call through.
 "use strict";
 
@@ -10,6 +10,7 @@ const path = require("path");
 
 const ADVICE =
   "Work on a feature branch (git switch -c feature/<KEY>-<slug>), push that branch, open a PR and wait for the user's validation.";
+const MERGE_REFUSED = "Merging a PR refused: only the user merges. Give them the PR link and stop, even if they approved the PR.";
 const PREFIXES = new Set(["&", "!", "{", "command", "do", "else", "env", "exec", "nohup", "sudo", "then", "time"]);
 const GIT_VALUE_OPTS = new Set(["-c", "--git-dir", "--work-tree", "--namespace", "--exec-path"]);
 const PUSH_VALUE_OPTS = new Set(["-o", "--push-option", "--receive-pack", "--exec", "--repo"]);
@@ -80,6 +81,28 @@ function resolveDir(base, target) {
   if (t === "~" || /^~[\\/]/.test(t)) t = path.join(os.homedir(), t.slice(1));
   if (process.platform === "win32") t = t.replace(/^\/([A-Za-z])(?=\/|$)/, "$1:/");
   return path.resolve(base, t);
+}
+
+// True for "gh pr merge" and the API calls that do the same.
+function isGhMerge(args) {
+  if (args.includes("--help")) return false;
+  const positional = [];
+  let method = "";
+  let hasFields = false;
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i];
+    const m = /^(?:-X=?|--method=)(.+)$/.exec(a);
+    if (m) method = m[1];
+    else if (a === "-X" || a === "--method") method = args[++i] || "";
+    else if (a === "-R" || a === "--repo") i++;
+    else if (/^(?:-[fF]|--(?:raw-)?field|--input)/.test(a)) hasFields = true;
+    else if (!a.startsWith("-")) positional.push(a);
+  }
+  if (positional[0] === "pr") return positional[1] === "merge";
+  if (positional[0] !== "api") return false;
+  if (args.some((a) => /mergePullRequest|enablePullRequestAutoMerge|enqueuePullRequest|mergeBranch/.test(a))) return true;
+  const writes = method ? method.toUpperCase() !== "GET" : hasFields;
+  return writes && positional.some((a) => /\/pulls\/[^/]+\/merge$|\/merges$/.test(a));
 }
 
 class Guard {
@@ -194,6 +217,7 @@ class Guard {
         if (reason) return reason;
         continue;
       }
+      if (name === "gh" && isGhMerge(words.slice(1))) return MERGE_REFUSED;
       if (name !== "git") continue;
 
       let dir = this.cwd;
@@ -224,21 +248,21 @@ function deny(reason) {
     hookSpecificOutput: {
       hookEventName: "PreToolUse",
       permissionDecision: "deny",
-      permissionDecisionReason: `[block-main-push] ${reason} ${ADVICE}`,
+      permissionDecisionReason: `[block-main-push] ${reason}${reason === MERGE_REFUSED ? "" : ` ${ADVICE}`}`,
     },
   }));
 }
 
 function main() {
   const raw = fs.readFileSync(0, "utf8");
-  if (!/\bgit\b/i.test(raw)) return;
+  if (!/git|gh/i.test(raw)) return; // no \b: in raw JSON a line break is the two characters "\\n"
   try {
     const input = JSON.parse(raw);
     const command = (input.tool_input && input.tool_input.command) || "";
     const reason = new Guard(input.cwd || process.cwd()).check(command, input.tool_name === "PowerShell");
     if (reason) deny(reason);
   } catch (e) {
-    if (/\b(?:commit|push)\b/.test(raw)) deny(`The check failed (${e.message}), so this git command is refused.`);
+    if (/\b(?:commit|push|pr merge)\b/.test(raw)) deny(`The check failed (${e.message}), so this command is refused.`);
   }
 }
 

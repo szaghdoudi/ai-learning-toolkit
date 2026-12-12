@@ -1,5 +1,5 @@
 {
-  "description": "Refuses direct commits and pushes to the default branch",
+  "description": "Refuses direct commits and pushes to the default branch, and PR merges",
   "hooks": {
     "PreToolUse": [
       {

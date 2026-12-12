@@ -22,7 +22,7 @@
     },
     {
       "name": "block-main-push",
-      "description": "Hook that refuses Claude Code's direct commits and pushes to the default branch",
+      "description": "Hook that refuses Claude Code's direct commits and pushes to the default branch, and PR merges",
       "source": "./hooks/block-main-push",
       "strict": false
     }

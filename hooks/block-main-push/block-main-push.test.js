@@ -109,6 +109,28 @@ test("PowerShell commands", () => {
   allowed(onFeature, "git commit -m @'\ngit push origin main\n'@", "PowerShell");
 });
 
+test("refuses every way to merge a PR with gh", () => {
+  for (const c of [
+    "gh pr merge 1", "gh pr merge --squash --delete-branch", "gh pr merge 1 --auto", "gh -R o/r pr merge 1", "gh pr -R o/r merge 1",
+    "GH_TOKEN=x gh pr merge", "gh pr view 1 && gh pr merge 1", "cd sub\ngh pr merge 1",
+    "gh api -X PUT repos/o/r/pulls/1/merge", "gh api repos/o/r/pulls/1/merge --method=put", "gh api repos/o/r/merges -f base=main -f head=x",
+    "gh api graphql -f query='mutation { mergePullRequest(input: {pullRequestId: \"x\"}) { clientMutationId } }'",
+  ]) denied(onFeature, c);
+  denied(notRepo, "& 'C:\\Program Files\\GitHub CLI\\gh.exe' pr merge 1", "PowerShell");
+  assert.match(run(onFeature, "gh pr merge 1").permissionDecisionReason, /only the user merges/);
+});
+
+test("lets other gh commands through", () => {
+  for (const c of [
+    "gh pr create --title merge --body 'gh pr merge 1'", "gh pr view 1 --json mergeable", "gh pr list --search merge", "gh pr ready 1",
+    "gh api repos/o/r/pulls/1/merge", "gh api repos/o/r/pulls/1", "gh pr merge --help",
+  ]) allowed(onFeature, c);
+});
+
+test("a command right after a line break is checked", () => {
+  denied(onMain, "echo x\ngit push");
+});
+
 test("a new repository can be initialised", () => {
   allowed(fresh, "git add . && git commit -m init");
   allowed(fresh, "git remote add origin https://example.com/x.git && git push -u origin main");
