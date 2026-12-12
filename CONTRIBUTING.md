@@ -16,7 +16,7 @@ The `create-asset` skill automates this.
 |---|---|
 | Skill | `skills/<name>/SKILL.md` (+ `README.md`, optional `scripts/ references/ assets/`) |
 | Plugin | `plugins/<name>/` with `plugin.json` and `.claude-plugin/plugin.json` |
-| Hook | `hooks/<name>/` (`hooks.json` + script + README) |
+| Hook | `hooks/<name>/` (`hooks/hooks.json` + script + README; Claude Code ignores other locations without an error) |
 | Agent | `agents/<name>.agent.md` |
 | Instructions | `instructions/<topic>.instructions.md` |
 | MCP config | `mcp/<name>/` |

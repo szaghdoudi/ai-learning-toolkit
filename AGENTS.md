@@ -22,3 +22,5 @@ for Claude Code, OpenAI Codex and GitHub Copilot. Conventions are in [CONTRIBUTI
    issue key in `metadata.jira` and in commit messages.
 7. Before starting work that changes files, use the `check-wip` skill (`skills/check-wip/`) to confirm the
    task has a Jira ticket with status In Progress. If it doesn't, propose the fix first.
+8. Never commit or push to `main`. Work on `feature/<KEY>-<slug>`, open a PR, then wait for the user's validation.
+   Never merge a PR without the user's explicit OK. The ticket is done only once its PR is merged.
