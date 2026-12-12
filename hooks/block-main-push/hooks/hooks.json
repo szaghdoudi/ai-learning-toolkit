@@ -1,0 +1,18 @@
+{
+  "description": "Refuses direct commits and pushes to the default branch, and PR merges",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/block-main-push.js"],
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
